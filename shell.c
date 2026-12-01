@@ -42,7 +42,6 @@ int main(){
 			if (wait(NULL) == -1){
 				perror("Error waiting for child\n");
 			}
-			printf("\nPID: %d\n", (int)pid);
 		}
 	}
 	exit(EXIT_SUCCESS);
@@ -87,7 +86,7 @@ char *get_input(void){
 char **parse_input(char *buffer){
 	int buf_capacity = BUFFER_SIZE;
 	int position = 0;
-	char *delim = "\t\r\n\a";
+	char *delim = " \t\r\n\a";
 
 	char **tokens = malloc(buf_capacity * sizeof(char *));
 	char *token;
