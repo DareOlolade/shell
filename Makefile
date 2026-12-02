@@ -1,6 +1,9 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror 
 
-shell: shell.c
+shell: src/shell.c
 	@echo "Compiling shell"
-	${CC} ${CFLAGS} shell.c -o shell
+	${CC} ${CFLAGS} src/shell.c -o ./src/shell
+
+clean: 
+	rm -f ./src/shell
