@@ -8,6 +8,8 @@
 ** Header file containing function prototypes
 */
 #include "shell.h"
+#include "builtin.h"
+
 
 /*
 ** Gets input by reading the characters one after the other with the
@@ -25,8 +27,12 @@ char *shell_get_input(void){
 		fprintf(stderr, "Error allocating buffer");
 		return NULL;
 	}
+
+	size_t dirbuf_size = 64;
+	char dirbuf[dirbuf_size];
+	char *dirname = getcwd(dirbuf, dirbuf_size);
 	
-	printf("> ");
+	printf("%s\n> ", dirname);
 	while(1){
 		ch = getchar(); 
 		if(ch == EOF || ch == '\n'){
@@ -98,24 +104,40 @@ char **shell_parse_input(char *buffer){
 ** program instrutions into the process by using  the execve system call.
 */
 void shell_execute_program(char **args){ 
-	//creating child process
-	pid_t pid = fork();
+	//checking for builtin instruction
+	Builtin builtin[] = {
+		{"cd", &builtin_change_directory},
+		{"exit", &builtin_exit},
+		{"help", &builtin_help}
+	};
+	int builtin_length = (int)(sizeof(builtin) / sizeof(Builtin));
 
+	//check if the instruction is a builtin instruction else 
+	for (int i = 0; i < builtin_length; i++){
+		if (strcmp(args[0], builtin[i].name) == 0){
+				builtin[i].func(args);
+				return;
+		}
+	}
+		
+	//creating child process since program is not builtin
+	pid_t pid = fork();
 	switch(pid){
 	case -1:
-		perror("Error creating process");
+		perror("fork");
 		exit(EXIT_FAILURE);
 	case 0:
 		//Loading instruction into child process
 		if(execve(args[0], args, NULL) == -1){
-			perror("Error loading instructions\n");
+			perror("execve");
 			return;
 		}
 		break;
+
 	default:
 		//Parent process waiting for child process
 		if (wait(NULL) == -1){
-			perror("Error waiting for child\n");
+			perror("child\n");
 		}
 	}
 

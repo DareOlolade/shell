@@ -6,7 +6,9 @@ CFLAGS = -Wall -Wextra -Werror
 SRC= \
      src/shell.c \
      src/shell.h \
-     src/main.c
+     src/main.c \
+     src/builtin.c \
+     src/builtin.h
 
 # Name of output file
 TARGET = ./src/shell
