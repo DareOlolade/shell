@@ -41,7 +41,7 @@ int builtin_ls(char **args){
 	}
 
 	while((directory_content = readdir(directory)) != NULL){
-		printf("%s\n", directory_content->d_name);
+		printf(BLUE "%s\n", directory_content->d_name);
 	}
 
 	closedir(directory);

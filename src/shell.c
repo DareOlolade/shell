@@ -32,7 +32,7 @@ char *shell_get_input(void){
 	char dirbuf[dirbuf_size];
 	char *dirname = getcwd(dirbuf, dirbuf_size);
 	
-	printf("\n%s\n> ", dirname);
+	printf(GREEN "\n%s\n> " RESET, dirname);
 	while(1){
 		ch = getchar(); 
 		if(ch == EOF || ch == '\n'){
