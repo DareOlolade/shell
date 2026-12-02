@@ -32,7 +32,7 @@ char *shell_get_input(void){
 	char dirbuf[dirbuf_size];
 	char *dirname = getcwd(dirbuf, dirbuf_size);
 	
-	printf("%s\n> ", dirname);
+	printf("\n%s\n> ", dirname);
 	while(1){
 		ch = getchar(); 
 		if(ch == EOF || ch == '\n'){
@@ -108,7 +108,8 @@ void shell_execute_program(char **args){
 	Builtin builtin[] = {
 		{"cd", &builtin_change_directory},
 		{"exit", &builtin_exit},
-		{"help", &builtin_help}
+		{"help", &builtin_help},
+		{"ls", &builtin_ls}
 	};
 	int builtin_length = (int)(sizeof(builtin) / sizeof(Builtin));
 

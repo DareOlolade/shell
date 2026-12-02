@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+// For working with directories
+#include <sys/types.h>
+#include <dirent.h>
+
+// Contain function prototypes and struct definitions
 #include "builtin.h"
 
 // Uses the chdir() system call to change directory in the shell
@@ -13,6 +19,35 @@ int builtin_change_directory(char **args){
 	return 0;
 }
 
+
+/*
+** Uses the opendir, readdir and closedir to read and
+** list a directory content
+*/
+int builtin_ls(char **args){
+	DIR *directory;
+	struct dirent *directory_content;
+	
+	if(!args[1]){
+		if((directory = opendir(".")) == NULL){
+			perror("opendir");
+			return 1;
+		}
+	}else{
+		if((directory = opendir(args[1])) == NULL){
+			perror("opendir");
+			return 1;
+		}
+	}
+
+	while((directory_content = readdir(directory)) != NULL){
+		printf("%s\n", directory_content->d_name);
+	}
+
+	closedir(directory);
+	return 0;
+}
+	
 // Gives manual on how to use the shell
 int builtin_help(char **args){
 

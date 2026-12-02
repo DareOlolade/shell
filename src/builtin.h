@@ -10,6 +10,7 @@ typedef struct{
 // Function prototypes
 int builtin_change_directory(char **args);
 int builtin_help(char **args);
+int builtin_ls(char **args);
 int builtin_exit(char **args);
 
 #endif
