@@ -1,9 +1,20 @@
+# Compiler and compiler args
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror 
 
-shell: src/shell.c
+# All source file needed for compilation
+SRC= \
+     src/shell.c \
+     src/shell.h \
+     src/main.c
+
+# Name of output file
+TARGET = ./src/shell
+
+# Default
+shell: ${SRC} 
 	@echo "Compiling shell"
-	${CC} ${CFLAGS} src/shell.c -o ./src/shell
+	@${CC} ${CFLAGS} ${SRC} -o ${TARGET} 
 
 clean: 
 	rm -f ./src/shell
