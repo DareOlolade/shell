@@ -2,6 +2,7 @@
 #define _SHELL_H_
 
 #define BUFFER_SIZE 1024
+#define SYSTEM_EXECUTABLES_PATH "/usr/bin"
 
 // Macros for colors
 #define RED "\033[0;31m"

@@ -3,8 +3,8 @@
 #include "shell.h"
 
 int main(){
-		shell_run_loop();
-		exit(EXIT_SUCCESS);
+	shell_run_loop();
+	exit(EXIT_SUCCESS);
 }
 
 

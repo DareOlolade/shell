@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include <string.h>
+#include <sys/stat.h>
 
 /*
 ** Header file containing function prototypes
@@ -137,10 +138,18 @@ void shell_execute_program(char **args){
 		perror("fork");
 		exit(EXIT_FAILURE);
 	case 0:
+		char *path = malloc(sizeof(char) * BUFFER_SIZE);
+		snprintf(path, BUFFER_SIZE, "%s/%s", SYSTEM_EXECUTABLES_PATH,args[0]); 
+
+		struct stat filestats;
+		if (stat(path, &filestats) == 0 ){
+			args[0] = path;
+		}
+
 		//Loading instruction into child process
 		if(execve(args[0], args, NULL) == -1){
 			perror("execve");
-			return;
+			exit(EXIT_FAILURE);
 		}
 		break;
 
