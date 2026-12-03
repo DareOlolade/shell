@@ -24,5 +24,6 @@ int builtin_pwd(char **args);
 int builtin_mkdir(char **args);
 int builtin_rm(char **args);
 int builtin_touch(char **args);
+int builtin_rmdir(char **args);
 
 #endif

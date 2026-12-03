@@ -119,6 +119,7 @@ void shell_execute_program(char **args){
 		{"pwd", &builtin_pwd},
 		{"mkdir", &builtin_mkdir},
 		{"rm", &builtin_rm},
+		{"rmdir", &builtin_rmdir},
 		{"touch", &builtin_touch}
 	};
 	int builtin_length = (int)(sizeof(builtin) / sizeof(Builtin));
@@ -138,9 +139,11 @@ void shell_execute_program(char **args){
 		perror("fork");
 		exit(EXIT_FAILURE);
 	case 0:
+		// Constructing path for system executables
 		char *path = malloc(sizeof(char) * BUFFER_SIZE);
 		snprintf(path, BUFFER_SIZE, "%s/%s", SYSTEM_EXECUTABLES_PATH,args[0]); 
 
+		// Checking if program can be found in system executables
 		struct stat filestats;
 		if (stat(path, &filestats) == 0 ){
 			args[0] = path;

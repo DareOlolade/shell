@@ -107,6 +107,21 @@ int builtin_rm(char **args){
 	return 0;
 }
 
+
+// Removes empty directory
+int builtin_rmdir(char **args){
+	// Verifying input
+	if(args[1] == NULL){
+		return 1;
+	}
+
+	if (rmdir(args[1]) == -1){
+		perror("rmdir");
+		return 1;
+	}
+	return 0;
+}
+
 // Creates file
 int builtin_touch(char **args){
 	//verifying input
