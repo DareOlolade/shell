@@ -30,8 +30,13 @@ char *shell_get_input(void){
 
 	size_t dirbuf_size = 64;
 	char dirbuf[dirbuf_size];
-	char *dirname = getcwd(dirbuf, dirbuf_size);
-	
+	char *dirname;
+
+	if ((dirname = getcwd(dirbuf, dirbuf_size)) == NULL){
+		perror("getcwd");
+		return NULL;
+	}
+
 	printf(GREEN "\n%s\n> " RESET, dirname);
 	while(1){
 		ch = getchar(); 
@@ -109,7 +114,9 @@ void shell_execute_program(char **args){
 		{"cd", &builtin_change_directory},
 		{"exit", &builtin_exit},
 		{"help", &builtin_help},
-		{"ls", &builtin_ls}
+		{"ls", &builtin_ls},
+		{"pwd", &builtin_pwd},
+		{"mkdir", &builtin_mkdir}
 	};
 	int builtin_length = (int)(sizeof(builtin) / sizeof(Builtin));
 
