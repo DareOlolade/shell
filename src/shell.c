@@ -116,7 +116,9 @@ void shell_execute_program(char **args){
 		{"help", &builtin_help},
 		{"ls", &builtin_ls},
 		{"pwd", &builtin_pwd},
-		{"mkdir", &builtin_mkdir}
+		{"mkdir", &builtin_mkdir},
+		{"rm", &builtin_rm},
+		{"touch", &builtin_touch}
 	};
 	int builtin_length = (int)(sizeof(builtin) / sizeof(Builtin));
 

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <fcntl.h>
 
 // For working with directories
 #include <sys/types.h>
@@ -92,6 +93,37 @@ int builtin_mkdir(char **args){
 	return 0;
 }
 	
+// Removes unopened file from the file system
+int builtin_rm(char **args){
+	// Verifying input
+	if (args[1] == NULL){
+		return 1;
+	}
+
+	if (unlink(args[1]) < 0){
+		perror("unlink");
+		return 1;
+	}
+	return 0;
+}
+
+// Creates file
+int builtin_touch(char **args){
+	//verifying input
+	if (args[1] == NULL){
+		return 1;
+	}
+
+	int fd;
+	if((fd = open(args[1], O_CREAT, S_IRWXU | S_IRWXG | S_IRWXO)) < 0){
+		perror("open");
+		return 1;
+	}
+
+	close(fd);
+	return 0;
+}
+
 // Gives manual on how to use the shell
 int builtin_help(char **args){
 	// Verifying input
